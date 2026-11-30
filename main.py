@@ -22,8 +22,14 @@ JOKE = (
     "dropped prod, put it back \u2014 git blame says I did all three."
 )
 
+# The gate requires 1-140 characters; refuse to write an invalid entry
+# rather than let a bad line reach the judge.
+MAX_CHARS = 140
+
 
 def main() -> None:
+    if not 1 <= len(JOKE) <= MAX_CHARS:
+        raise ValueError(f"joke is {len(JOKE)} chars, gate allows 1-{MAX_CHARS}")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(JOKE, encoding="utf-8")
